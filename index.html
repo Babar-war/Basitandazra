@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Basit ❤️ Azra</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#ff9a9e; --bg2:#fad0c4; --bg3:#fbc2eb; --bg4:#a18cd1; --bg5:#f6d365;
+      --textA:#ffffff; --textB:#ffe86b; --textC:#ff4d8d;
+      --glass: rgba(255,255,255,.16);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0; font-family:"Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:#fff; overflow:hidden; background:#111;
+      /* animated dreamy gradient */
+      background-image:
+        radial-gradient(60vmax 60vmax at -10% -10%, rgba(255,255,255,.12), transparent 60%),
+        radial-gradient(60vmax 60vmax at 110% 110%, rgba(255,255,255,.1), transparent 60%),
+        linear-gradient(120deg, var(--bg1), var(--bg3) 40%, var(--bg4));
+      animation: hue 18s linear infinite;
+    }
+    @keyframes hue{from{filter:hue-rotate(0)} to{filter:hue-rotate(360deg)}}/* floating hearts background */
+.hearts{position:fixed; inset:0; overflow:hidden; pointer-events:none;}
+.heart{position:absolute; width:22px; height:22px; transform:rotate(45deg); opacity:.22; color:#ff5f9e;}
+.heart::before, .heart::after{
+  content:""; position:absolute; width:22px; height:22px; background:currentColor; border-radius:50%;
+}
+.heart::before{left:-11px}
+.heart::after{top:-11px}
+@keyframes floatUp{
+  0%{transform:translateY(0) rotate(45deg) scale(.8); opacity:.0}
+  10%{opacity:.22}
+  100%{transform:translateY(-110vh) rotate(45deg) scale(1.3); opacity:0}
+}
+
+/* center content */
+.wrap{position:relative; min-height:100%; display:grid; place-items:center; text-align:center; padding:3rem;}
+
+.glass{
+  background:var(--glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border:1px solid rgba(255,255,255,.2);
+  box-shadow: 0 20px 60px rgba(0,0,0,.25);
+  border-radius: 28px; padding: clamp(1.25rem, 4vw, 2.25rem);
+}
+
+.title{
+  margin:0 auto .75rem; max-width:1200px;
+  font-weight:900; letter-spacing:1px;
+  font-size:clamp(2.2rem, 8vw, 6rem);
+  line-height:1.05;
+  /* POP gradient text */
+  background: linear-gradient(180deg, #fff, #fff 30%, var(--textB) 62%, var(--textC));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  text-shadow:
+    0 2px 0 rgba(0,0,0,.05),
+    0 8px 24px rgba(255,77,141,.35);
+  animation: pop 2.2s ease-out infinite alternate;
+}
+@keyframes pop{0%{transform: translateY(0)} 100%{transform: translateY(-6px)}}
+
+.big-heart{font-size:clamp(3rem, 10vw, 8rem); filter: drop-shadow(0 8px 22px rgba(0,0,0,.3));}
+
+.controls{display:flex; flex-wrap:wrap; gap:.75rem; justify-content:center; margin-top:1rem}
+button{
+  font-family:inherit; font-weight:800; letter-spacing:.3px; font-size:1rem;
+  padding:.85rem 1.1rem; border-radius:18px; border:0; cursor:pointer;
+  background:linear-gradient(135deg, #fff, #ffe2f1); color:#d21a58;
+  box-shadow: 0 10px 20px rgba(0,0,0,.2); transition: transform .15s ease, box-shadow .2s ease;
+}
+button:hover{transform: translateY(-2px); box-shadow: 0 16px 28px rgba(0,0,0,.25)}
+
+.note{opacity:.85; font-size:.9rem; margin-top:.25rem}
+
+footer{position:fixed; bottom:.6rem; left:0; right:0; text-align:center; opacity:.85; font-size:.85rem}
+
+  </style>
+</head>
+<body>
+  <!-- Floating hearts layer -->
+  <div class="hearts" id="hearts"></div>  <main class="wrap">
+    <section class="glass">
+      <h1 class="title">BASIT LOVES AZRA SOO MUCH <span class="big-heart">❤️</span></h1>
+      <div class="controls">
+        <button id="playMusicBtn" aria-label="Play love music">▶️ Play Music</button>
+        <button id="pauseMusicBtn" aria-label="Pause love music">⏸️ Pause</button>
+        <button id="confettiBtn" aria-label="Throw hearts">💖 More Hearts</button>
+      </div>
+      <p class="note">Tip: You can also add your own song file named <b>love.mp3</b> next to this HTML and it will play.</p>
+    </section>
+  </main>  <!-- Optional: external audio file if you place love.mp3 near this HTML --><audio id="audio" src="love.mp3" preload="auto"></audio>
+
+  <script>
+    // Generate floating hearts continuously
+    const heartsLayer = document.getElementById('hearts');
+    const heartColors = ['#ff4d8d','#ff6fa3','#ff89b7','#ffa3c9','#ffd1e6','#fff'];
+    function spawnHeart(custom){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      const size = custom?.size ?? (12 + Math.random()*26);
+      h.style.width = h.style.height = size + 'px';
+      h.style.left = (custom?.x ?? Math.random()*100) + 'vw';
+      h.style.bottom = '-40px';
+      h.style.color = custom?.color ?? heartColors[Math.floor(Math.random()*heartColors.length)];
+      const dur = custom?.dur ?? (8 + Math.random()*8);
+      h.style.animation = `floatUp ${dur}s linear forwards`;
+      heartsLayer.appendChild(h);
+      setTimeout(()=>h.remove(), dur*1000);
+    }
+    setInterval(()=>spawnHeart(), 500);
+
+    // Confetti hearts burst
+    document.getElementById('confettiBtn').addEventListener('click', ()=>{
+      for(let i=0;i<40;i++) setTimeout(()=>spawnHeart({
+        x: 10 + Math.random()*80, size: 10+Math.random()*32, dur: 6+Math.random()*6
+      }), i*25);
+    });
+
+    // MUSIC: Try to use file if provided; otherwise synth a gentle melody with WebAudio
+    const audioEl = document.getElementById('audio');
+    let usingWebAudio = false; let ctx, osc, gain;
+
+    async function tryPlayFile(){
+      try{
+        await audioEl.play();
+        usingWebAudio = false;
+      }catch(e){
+        // If no file or blocked, fall back to WebAudio melody
+        startWebAudio();
+      }
+    }
+
+    function startWebAudio(){
+      if(usingWebAudio) return;
+      usingWebAudio = true;
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      gain = ctx.createGain();
+      gain.gain.value = 0.06;
+      gain.connect(ctx.destination);
+      const seq = [0,2,4,7,9,7,4,2,0,2,4,7,12,9,7,4]; // simple sweet scale
+      let i = 0;
+      function playNote(){
+        osc = ctx.createOscillator();
+        osc.type = 'sine';
+        const base = 220; // A3
+        const freq = base * Math.pow(2, seq[i%seq.length]/12);
+        osc.frequency.value = freq;
+        const env = ctx.createGain();
+        env.gain.setValueAtTime(0, ctx.currentTime);
+        env.gain.linearRampToValueAtTime(0.35, ctx.currentTime + 0.05);
+        env.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.6);
+        osc.connect(env).connect(gain);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.65);
+        i++;
+        if(usingWebAudio) setTimeout(playNote, 320);
+      }
+      playNote();
+    }
+
+    function stopWebAudio(){ usingWebAudio=false; if(ctx){ ctx.close(); ctx=null; } }
+
+    document.getElementById('playMusicBtn').addEventListener('click', ()=>{
+      // First try the file; if it fails, synth melody will start
+      tryPlayFile();
+    });
+    document.getElementById('pauseMusicBtn').addEventListener('click', ()=>{
+      if(!usingWebAudio){ audioEl.pause(); }
+      else{ stopWebAudio(); }
+    });
+  </script>  <footer>Made with ❤️ for Basit & Azra</footer>
+</body>
+</html>
